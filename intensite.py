@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 
 import re, subprocess, sys, os
 import matplotlib.pyplot as plt
@@ -52,8 +51,8 @@ for ligne in spc:
         else:
             rep[mini,maxi] = inte,long,i,min(inte),sum(inte)/len(inte),max(inte)
             i=1
-            mini += 10
-            maxi += 10
+            mini += inter
+            maxi += inter
             inte=[]
             long=[]
             inte.append(intensite)
@@ -65,9 +64,11 @@ for ligne in spc:
 
 if __name__ == "__main__":    #empeche de ploter deux fois
     plt.plot(long_t, inte_t)
+    plt.title("Specte photoluminescence")
     plt.ylabel('Intensité')
     plt.xlabel("Longueur d'onde")
     plt.grid('both')
     plt.show()
+    plt.close()
 
     print(rep.keys())
