@@ -7,22 +7,6 @@ from matplotlib.widgets import Button, Slider
 
 
 
-#interv1=int(input("Borne inférieur : "))
-#print("\n\nDonnées pour la fenêtre [",cle,"] :\n\n- Nombre d'intensité :",donnees[2],"\n- Intensité minimum :",donnees[3],"\n- Intensité moyenne :",donnees[4],"\n- Intensité maximum :",donnees[5]) # On print tout sauf les listes
-
-#intensite=donnees[0]
-#longueur_onde=donnees[1]
-
-#print(longueur_onde)
-
-#plt.plot(longueur_onde, intensite)
-#plt.title("Specte photoluminescence borné")
-#plt.ylabel('Intensité')
-#plt.xlabel("Longueur d'onde")
-#plt.grid('both')
-#plt.show()
-#plt.close()
-
 plt.plot(long_t, inte_t)
 plt.title("Specte photoluminescence")
 plt.ylabel('Intensité')
@@ -34,7 +18,7 @@ plt.grid('both')
 
 cles = list(rep.keys())
 
-fig = plt.gcf() 
+fig = plt.gcf()
 texte_cle = fig.text(0.68, 0.95, f"Intervalle: {cles[0]}")
 
 inter_slider = Slider(
@@ -54,17 +38,22 @@ def afficher_cle(position):
 
 inter_slider.on_changed(afficher_cle)
 
-
+i=1
 
 ## Boutons 
 
-def fermer(event):
-    plt.close(event.canvas.figure)
+def fermer(clic):
+    plt.close(clic.canvas.figure)
 
-def sauvegarder(event):
-    plt.savefig('spc_photo.png')
+def sauvegarder1(clic):
+    global i
+    plt.savefig(f'spc_photo{i}.png')
+    i+=1
 
-def zoomer(event):
+def sauvegarder2(clic):
+    plt.savefig(f'spc_photo({cles[int(inter_slider.val)]}).png')
+
+def zoomer(clic):
     donnees=rep[cles[int(inter_slider.val)]]
     intensite=donnees[0]
     longueur_onde=donnees[1]
@@ -81,7 +70,7 @@ def zoomer(event):
 
     axsave = plt.axes([0.84, 0.01, 0.14, 0.04])
     bsave = Button(axsave, 'Sauvegarder')
-    bsave.on_clicked(sauvegarder)
+    bsave.on_clicked(sauvegarder2)
     
     fig = plt.gcf() 
     texte_info1 = fig.text(
@@ -111,7 +100,7 @@ bsave = Button(axsave, 'Sauvegarder')
 bzoom = Button(axzoom, 'Zoomer')
 
 bclose.on_clicked(fermer)
-bsave.on_clicked(sauvegarder)
+bsave.on_clicked(sauvegarder1)
 bzoom.on_clicked(zoomer)
 
 plt.show()
