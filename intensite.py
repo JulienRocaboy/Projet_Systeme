@@ -16,6 +16,7 @@ for fichier in liste_fichier:
 
 #print(liste_txt)
 
+
 if not len(liste_txt):
     raise FileNotFoundError("Il manque un fichier txt")
 
