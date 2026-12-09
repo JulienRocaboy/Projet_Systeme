@@ -2,7 +2,7 @@
 
 import re, os
 import matplotlib.pyplot as plt
-from intensite import rep, inter, long_t, inte_t
+from intensite import rep, long_t, inte_t
 from matplotlib.widgets import Button, Slider
 
 
