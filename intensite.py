@@ -25,7 +25,7 @@ if not len(liste_txt):
 plt.plot()
 plt.axis("off")
 fig=plt.gcf()
-doc_texte=fig.text(0.1,0.9,"Choisir un fichier :",fontsize=20)
+doc_texte=fig.text(0.05,0.9,"Choisir un fichier :",fontsize=18)
 
 i=0.8
 
@@ -35,12 +35,12 @@ for txt in liste_txt:
 
 y=0.79
 j=0
-viseur=fig.text(0.4,y,"⬅",fontsize=25)
+viseur=fig.text(0.02,y,"➡",fontsize=20)
 
 def bas(clic):
     global j,y
     if j<len(liste_txt)-1:
-        viseur.set_position((0.4,y-0.05))
+        viseur.set_position((0.02,y-0.05))
         j+=1
         y-=0.05
         fig.canvas.draw()
@@ -48,7 +48,7 @@ def bas(clic):
 def haut(clic):
     global j,y
     if j>0:
-        viseur.set_position((0.4,y+0.05))
+        viseur.set_position((0.02,y+0.05))
         j-=1
         y+=0.05
         fig.canvas.draw()

@@ -6,23 +6,23 @@ from intensite import rep, long_t, inte_t, docu
 from matplotlib.widgets import Button, Slider
 
 
-
-plt.plot(long_t, inte_t)
-plt.title("Specte photoluminescence")
-plt.ylabel('Intensité')
-plt.xlabel("Longueur d'onde")
-plt.grid('both')
-
+fig, axes = plt.subplots(2, 1, figsize=(9,6),gridspec_kw={"height_ratios": [10, 1]})
+axes[0].plot(long_t, inte_t)
+axes[0].set_title("Specte photoluminescence")
+axes[0].set_ylabel('Intensité')
+axes[0].set_xlabel("Longueur d'onde")
+axes[0].grid('both')
+axes[1].axis('off')
 
 ## Curseur
 
 cles = list(rep.keys())
 
 fig = plt.gcf()
-texte_cle = fig.text(0.68, 0.95, f"Intervalle: {cles[0]}")
+texte_cle = fig.text(0.74, 0.10, f"Intervalle: {cles[0]}", fontsize=11)
 
 inter_slider = Slider(
-    ax=plt.axes([0.05, 0.94, 0.62, 0.04]),
+    ax=plt.axes([0.10, 0.09, 0.62, 0.04]),
     label="",
     valmin=0,
     valmax=len(cles) - 1,
@@ -59,12 +59,13 @@ def zoomer(clic):
     donnees=rep[cles[int(inter_slider.val)]]
     intensite=donnees[0]
     longueur_onde=donnees[1]
-    fig = plt.subplots()
-    plt.plot(longueur_onde, intensite)
-    plt.title("Specte photoluminescence borné")
-    plt.ylabel('Intensité')
-    plt.xlabel("Longueur d'onde")
-    plt.grid('both')
+    fig, axes = plt.subplots(1, 2, figsize=(8,5),gridspec_kw={"width_ratios": [3, 1]})
+    axes[0].plot(longueur_onde, intensite)
+    axes[0].set_title(f"Specte photoluminescence {cles[int(inter_slider.val)]}")
+    axes[0].set_ylabel('Intensité')
+    axes[0].set_xlabel("Longueur d'onde")
+    axes[0].grid('both')
+    axes[1].axis("off")
 
     axclose = plt.axes([0.68, 0.01, 0.14, 0.04])
     bclose = Button(axclose, 'Fermer')
@@ -75,27 +76,22 @@ def zoomer(clic):
     bsave.on_clicked(sauvegarder2)
     
     fig = plt.gcf() 
-    texte_info1 = fig.text(
-        0.01, 0.99,
-        f"Nombre d'intensités : {donnees[2]}\n"
-        f"Intensité moyenne : {donnees[4]:.2f}\n",
-        va="top",
-    )
-
-    texte_info2 = fig.text(
-        0.65, 0.99,
-        f"Intensité minimale : {donnees[3]}\n"
-        f"Intensité maximale : {donnees[5]}",
-        va="top",
+    texte_info = fig.text(
+        0.7, 0.5,
+        f"Nombre d'intensités : {donnees[2]}\n\n"
+        f"Intensité moyenne : {donnees[4]:.2f}\n\n"
+        f"Intensité minimale : {donnees[3]}\n\n"
+        f"Intensité maximale : {donnees[5]}", 
+        fontsize=11
     )
 
     plt.show()
     plt.close()
     
 
-axclose = plt.axes([0.68, 0.01, 0.14, 0.04])
-axsave = plt.axes([0.84, 0.01, 0.14, 0.04])
-axzoom= plt.axes([0.78, 0.90, 0.14, 0.04])
+axclose = plt.axes([0.84, 0.02, 0.14, 0.04])
+axsave = plt.axes([0.68, 0.02, 0.14, 0.04])
+axzoom= plt.axes([0.52, 0.02, 0.14, 0.04])
 
 bclose = Button(axclose, 'Fermer')
 bsave = Button(axsave, 'Sauvegarder')
