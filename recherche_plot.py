@@ -2,7 +2,7 @@
 
 import re, os
 import matplotlib.pyplot as plt
-from intensite import rep, long_t, inte_t
+from intensite import rep, long_t, inte_t, docu
 from matplotlib.widgets import Button, Slider
 
 
@@ -45,13 +45,15 @@ i=1
 def fermer(clic):
     plt.close(clic.canvas.figure)
 
+nom=os.path.splitext(docu)[0]
+
 def sauvegarder1(clic):
     global i
-    plt.savefig(f'spc_photo{i}.png')
+    plt.savefig(f'{nom}_{i}.png')
     i+=1
 
 def sauvegarder2(clic):
-    plt.savefig(f'spc_photo({cles[int(inter_slider.val)]}).png')
+    plt.savefig(f'{nom}_({cles[int(inter_slider.val)]}).png')
 
 def zoomer(clic):
     donnees=rep[cles[int(inter_slider.val)]]

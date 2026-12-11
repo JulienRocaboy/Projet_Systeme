@@ -25,42 +25,56 @@ if not len(liste_txt):
 plt.plot()
 plt.axis("off")
 fig=plt.gcf()
-doc_texte=fig.text(0.1,0.9,"Choisir un fichier")
+doc_texte=fig.text(0.1,0.9,"Choisir un fichier :",fontsize=20)
 
 i=0.8
 
 for txt in liste_txt:
     fig.text(0.1,i,f"{txt}")
-    i=i-0.1
+    i=i-0.05
 
-y=0.8
+y=0.79
 j=0
-viseur=fig.text(0.4,y,"<--")
+viseur=fig.text(0.4,y,"⬅",fontsize=25)
 
 def bas(clic):
     global j,y
     if j<len(liste_txt)-1:
-        viseur.set_position((0.4,y-0.1))
+        viseur.set_position((0.4,y-0.05))
         j+=1
-        y-=0.1
-        fig.canvas.draw_idle()
+        y-=0.05
+        fig.canvas.draw()
 
 def haut(clic):
     global j,y
     if j>0:
-        viseur.set_position((0.4,y+0.1))
+        viseur.set_position((0.4,y+0.05))
         j-=1
-        y+=0.1
-        fig.canvas.draw_idle()
+        y+=0.05
+        fig.canvas.draw()
 
-axbas=plt.axes([0.6,0.2,0.14,0.04])
-axhaut=plt.axes([0.6,0.3,0.14,0.04])
+def selectionner(clic):
+    global j, docu
+    docu=liste_txt[j]
+    plt.close(fig)
+
+def annuler(clic):
+    raise SystemExit
+
+axbas=plt.axes([0.8,0.15,0.14,0.04])
+axhaut=plt.axes([0.8,0.20,0.14,0.04])
+axselectionner=plt.axes([0.8,0.10,0.14,0.04])
+axannuler=plt.axes([0.8,0.05,0.14,0.04])
 
 bbas = Button(axbas,'⬇')
 bhaut = Button(axhaut,'⬆')
+bselec = Button(axselectionner,'valider')
+bannuler=Button(axannuler,'annuler')
 
 bbas.on_clicked(bas)
 bhaut.on_clicked(haut)
+bselec.on_clicked(selectionner)
+bannuler.on_clicked(annuler)
 
 plt.show()
 
@@ -71,7 +85,7 @@ else:
 
 
 rep = {}
-spc=open('Spc_photo.txt')
+spc=open(docu)
 inte=[]
 long=[]
 inte_t=[]

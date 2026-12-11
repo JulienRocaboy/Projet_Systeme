@@ -1,0 +1,89 @@
+## Voici un spectre de photoluminescence, 
+## première colonne: longueur d'onde (nm),
+## seconde colonne: intensité (après soustraction du "dark"), en "coups".
+## Les pics vers 800 nm sont la luminescence émise par des puits quantiques de GaAs dans AlGaAs."
+## Le AlGaAs étant un semi conducteur utilisé dans la fabrication de diode qui émettent dans le rouge/# infrarouge sous l'effet d'un courant électrique (d'ou la présence d'un pic de valeur aux alentours de 800 nm)
+## Les premières lignes du fichier correspondent au set-up du logiciel qui a enregistré les mesures. 
+## OOIBase32 Version 2.0.2.2 Data File
+## ++++++++++++++++++++++++++++++++++++
+# Date: 10-31-2006, 14:09:55
+# User: Valued Ocean Optics Customer
+# Spectrometer Serial Number: USB2G7185
+# Spectrometer Channel: Master
+# Integration Time (msec): 10000
+# Spectra Averaged: 1
+# Boxcar Smoothing: 0
+# Correct for Electrical Dark: Disabled
+# Time Normalized: Disabled
+# Dual-beam Reference: Disabled
+# Reference Channel: Master
+# Temperature: Not acquired
+# Spectrometer Type: S2000
+# ADC Type: USB2000
+# Number of Pixels in File: 2048
+# Graph Title: 
+# >>>>>Begin Spectral Data<<<<<
+339.67	0.000
+340.05	7.000
+340.43	500.000
+340.81	50.000
+341.19	1.000
+341.57	13.000
+341.95	1.000
+342.33	200.000
+342.71	4.000
+343.08	5.000
+343.46	3.000
+343.84	8.000
+344.22	-7.000
+344.60	-2.000
+344.98	5.000
+345.36	-3.000
+345.73	-9.000
+346.11	-5.000
+346.49	3.000
+346.87	-10.000
+347.25	2.000
+347.63	5.000
+348.01	3.000
+348.38	-6.000
+348.76	-6.000
+349.14	-2.000
+349.52	2.000
+349.90	11.000
+350.28	0.000
+350.65	5.000
+351.03	-4.000
+351.41	-2.000
+351.79	7.000
+352.17	-9.000
+352.54	0.000
+352.92	3.000
+353.30	-2.000
+353.68	-5.000
+354.05	3.000
+354.43	-2.000
+354.81	-1.000
+355.19	-2.000
+355.57	-5.000
+355.94	-7.000
+356.32	1.000
+356.70	-3.000
+357.08	-1.000
+357.45	-3.000
+357.83	-2.000
+358.21	-8.000
+358.59	-100.000
+358.96	-1.000
+359.34	-5.000
+359.72	0.000
+360.09	10.000
+360.47	3.000
+360.85	3.000
+361.23	-3.000
+361.60	3.000
+361.98	7.000
+362.36	3.000
+362.73	-3.000
+363.11	-15.000
+>>>>>End Spectral Data<<<<<

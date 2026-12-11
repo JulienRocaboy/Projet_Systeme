@@ -1,8 +1,26 @@
 #!/usr/bin/env bash
+cd "$(dirname "$0")"
 
-if [[ $# -ne 1 || ! $1 =~ ^[0-9]+$ ]]; then # argument différent de 1 et premier argument différent d un nombre
-    printf 'On demande un seul argument qui sera utilisé comme intervalle entre les valeurs et qui est un nombre'
+if [[ $1 == help ]]; then
+    printf "\nL'argument définis la taille des intervalles, si pour voulez les données par tranche de 20 tappez par exemple : bash main.sh 20 \nVeillez à ce que l'argument soit plus petit que (Valeur Max - Valeur min) de votre document! \nSi vous ne voyez pas votre document, verifiez qu'il est bien dans le même dossier que main.sh."
     exit 1
+fi
+
+if [[ $# -gt 0 ]]; then
+    if [[ $# -ne 1 || ! $1 =~ ^[0-9]+$ ]]; then # argument différent de 1 et premier argument différent d un nombre
+        if [ $# -gt 1 ]; then
+            printf "Un seul argument est demandé, 'help' en argument pour plus d'informations"
+            exit 1
+        fi
+        if [[ $1 == -* ]]; then
+            printf "Un argument positif est demandé, 'help' en argument pour plus d'informations"
+            exit 1
+        fi
+        if [[ ! $1 =~ ^[0-9]+$ ]]; then
+            printf "L'argument doit être un nombre, 'help' en argument pour plus d'informations"
+            exit 1
+        fi
+    fi
 fi
 
 for fichier in intensite.py recherche_plot.py; do
@@ -12,4 +30,4 @@ for fichier in intensite.py recherche_plot.py; do
     fi
 done
 
-python3 recherche_plot.py "$1"
+python3 recherche_plot.py "$@"
