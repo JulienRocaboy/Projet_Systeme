@@ -7,7 +7,6 @@ if [[ $1 == help ]]; then
 fi
 
 if [[ $# -gt 0 ]]; then
-    if [[ $# -ne 1 || ! $1 =~ ^[0-9]+$ ]]; then # argument différent de 1 et premier argument différent d un nombre
         if [ $# -gt 1 ]; then
             printf "Un seul argument est demandé, 'help' en argument pour plus d'informations"
             exit 1
@@ -17,10 +16,13 @@ if [[ $# -gt 0 ]]; then
             exit 1
         fi
         if [[ ! $1 =~ ^[0-9]+$ ]]; then
-            printf "L'argument doit être un nombre, 'help' en argument pour plus d'informations"
+            printf "L'argument doit être un nombre entier, 'help' en argument pour plus d'informations"
             exit 1
         fi
-    fi
+                if [[ $1 =~ ^0+$ ]]; then
+            printf "L'argument doit être un nombre non nul, 'help' en argument pour plus d'informations"
+            exit 1
+        fi
 fi
 
 for fichier in intensite.py recherche_plot.py; do
