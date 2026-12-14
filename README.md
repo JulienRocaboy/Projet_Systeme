@@ -37,7 +37,18 @@ bash main.sh 20    # si vous êtes déjà dans le dossier
 
 L'intervalle doit être un entier positif, strictement inférieur à l'écart entre la plus grande et la plus petite longueur d'onde de votre fichier.
 
-Pour fermer le programme vous devez fermer les interfaces graphiques.
+Sélectionnez votre fichier avec les boutons **⬆** et **⬇**, puis cliquez sur **Valider**.
+
+Le graphique global du fichier s'affiche. Utilisez le curseur pour choisir la fenêtre qui vous intéresse, puis cliquez sur **Zoomer**.
+
+Les statistiques de la fenêtre (nombre, moyenne, maximum, minimum des intensités) s'affichent.
+
+Fermez la fenêtre de zoom pour en choisir une autre.
+
+Le bouton **Sauvegarder** enregistre une capture de l'interface au format '.png' dans le dossier du programme.
+
+Le programme se termine quand toutes les fenêtres sont fermées.
+
 
 ## Aide
 En cas de problème, utilisez la commande 'help' :
